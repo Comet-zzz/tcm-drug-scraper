@@ -1,0 +1,14 @@
+{
+  "_note": "This line is a note and does not affect execution. Copy this file to config.json, or just run the tool and answer the setup wizard, which writes config.json for you.",
+  "_list_url": "Target page address (search-results listing page), or a local folder path in folder mode",
+  "_name_filter": "Herb name used for filtering; leave empty for no filtering (collect all items)",
+  "_max_items": "Maximum number of items to collect per run",
+  "list_url": "https://www.hnysfww.com/mobile/category.php?keywords=%E4%B8%B9%E5%8F%82",
+  "name_filter": "丹参",
+  "max_items": 5,
+  "max_pages": 3,
+  "mode": "requests",
+  "headless": true,
+  "min_delay": 2.0,
+  "max_delay": 5.0
+}

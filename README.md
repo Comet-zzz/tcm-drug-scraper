@@ -2,12 +2,12 @@
 
 # TCM Drug-Label Data Collector
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
-![Fetching](https://img.shields.io/badge/fetching-requests%20%7C%20Selenium-informational)
+![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange?logo=rust&logoColor=white)
+![Fetching](https://img.shields.io/badge/fetching-static%20%7C%20dynamic-informational)
 ![Output](https://img.shields.io/badge/output-UTF--8--SIG%20CSV-orange)
 ![Purpose](https://img.shields.io/badge/purpose-academic%20research-lightgrey)
 
-**A single-machine Python tool that turns public Chinese-medicine drug-label pages into a clean, provenance-tagged dataset.**
+**A single-machine tool that turns public Chinese-medicine drug-label pages into a clean, provenance-tagged dataset.**
 
 </div>
 
@@ -18,9 +18,9 @@ drug-label listing pages (e.g. the NMPA data-query site, Yaopinnet), cleans and 
 and exports a UTF-8-SIG CSV. The output is intended as an input dataset for downstream LLM-based
 toxicity extraction and database construction.
 
-It supports two routes: an **online crawler** (`requests` / Selenium) and an **offline parser** that
-reads pages you saved by hand — so login-protected or paid sources can be used *without* bypassing
-authentication.
+It supports two routes: an **online crawler** for static or rendered pages, and an **offline parser**
+that reads pages you saved by hand — so login-protected or paid sources can be used *without*
+bypassing authentication.
 
 Collected fields: `drug_name`, `ingredients`, `adverse_reactions`, `contraindications`, `precautions`
 — plus `source_url` and `scraped_at` for provenance.
@@ -31,8 +31,9 @@ Collected fields: `drug_name`, `ingredients`, `adverse_reactions`, `contraindica
 
 ## Key features
 
-- **Two collection routes** — an online crawler (`requests` / Selenium) and an offline parser for
-  manually saved pages, so login-protected or paid sources are usable without bypassing auth.
+- **Two collection routes** — an online crawler (static HTTP / browser automation) and an offline
+  parser for manually saved pages, so login-protected or paid sources are usable without bypassing
+  auth.
 - **Three-tier field extraction** — explicit CSS/XPath selectors → Chinese section-marker regex →
   generic label-node / table scan. Extraction still recovers fields when a site's markup changes.
 - **Responsible crawling by design** — robots.txt enforcement, rotating User-Agents, a randomised
@@ -378,10 +379,10 @@ print(df.shape, df.columns.tolist())
 
 ```
 tcm-drug-scraper/
-├── tcm_scraper.py          # entry script (run with: python tcm_scraper.py)
-├── tcm_scraper_lib/        # implementation, split by responsibility
-├── config.json             # user config (URL, herb name, item count); auto-generated on first run
-├── requirements.txt        # dependency list
+├── tcm_scraper.py          # Python entry script (run with: python tcm_scraper.py)
+├── tcm_scraper_lib/        # Python implementation, split by responsibility
+├── config.json             # Python user config (URL, herb name, item count); auto-generated
+├── requirements.txt        # Python dependency list
 ├── README.md               # this document
 ├── saved_pages/            # Route A: manually saved web pages (create it yourself)
 ├── output/                 # CSV and raw-HTML output (safe to delete)

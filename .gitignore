@@ -10,3 +10,6 @@ logs/
 saved_pages/
 
 config.json
+
+# Build output
+scraper-rs/target/
