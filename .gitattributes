@@ -1,3 +1,0 @@
-# Count the Rust sources toward GitHub's language bar; Cargo.lock is generated.
-scraper-rs/** linguist-detectable=true
-scraper-rs/Cargo.lock linguist-generated=true
